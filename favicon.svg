@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="سكينة">
+  <rect width="64" height="64" rx="16" fill="#FBF9F4"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#E2DDD2" stroke-width="1.5"/>
+  <g transform="translate(32 32)">
+    <rect x="-15" y="-15" width="30" height="30" rx="2" fill="#286752"/>
+    <rect x="-15" y="-15" width="30" height="30" rx="2" fill="#286752" transform="rotate(45)"/>
+    <rect x="-11" y="-11" width="22" height="22" rx="1.5" fill="none" stroke="#D4A85F" stroke-width="1.4" opacity="0.9"/>
+    <rect x="-11" y="-11" width="22" height="22" rx="1.5" fill="none" stroke="#D4A85F" stroke-width="1.4" opacity="0.9" transform="rotate(45)"/>
+    <circle r="4.5" fill="#FBF9F4"/>
+    <circle r="2.2" fill="#AB7B36"/>
+  </g>
+</svg>

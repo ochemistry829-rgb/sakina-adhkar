@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>سكينة | أذكار الصباح والمساء والأذكار الصحيحة — عبدالرحمن حمدي</title>
+  <meta name="description" content="موقع سكينة للأذكار الصحيحة — أذكار الصباح والمساء وأذكار الصلاة والنوم والأدعية النبوية والسبحة الإلكترونية بتصميم هادئ ومريح للعين. إعداد وتطوير عبدالرحمن حمدي.">
+  <meta name="author" content="عبدالرحمن حمدي">
+  <meta name="theme-color" content="#286752">
+
+  <!-- OpenGraph & WhatsApp Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="سكينة — عبدالرحمن حمدي">
+  <meta property="og:title" content="سكينة | أذكار الصباح والمساء والأذكار الصحيحة — عبدالرحمن حمدي">
+  <meta property="og:url" content="https://ochemistry829-rgb.github.io/sakina-adhkar/">
+  <meta property="og:description" content="أذكار الصباح والمساء الصحيحة بالسند والفضل والعداد التفاعلي بتصميم هادئ ومريح للعين. إعداد وتطوير عبدالرحمن حمدي.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="سكينة | الأذكار الصحيحة — عبدالرحمن حمدي">
+  <meta name="twitter:description" content="أذكار الصباح والمساء الصحيحة والسبحة الإلكترونية — إعداد وتطوير عبدالرحمن حمدي.">
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient-pattern" aria-hidden="true"></div>
+
+  <!-- Top Calm Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brand-home-link" aria-label="سكينة — الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <g transform="translate(20 20)">
+              <rect x="-11" y="-11" width="22" height="22" rx="1.8" fill="currentColor" opacity="0.14"/>
+              <rect x="-11" y="-11" width="22" height="22" rx="1.8" fill="currentColor" opacity="0.14" transform="rotate(45)"/>
+              <rect x="-8.2" y="-8.2" width="16.4" height="16.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="-8.2" y="-8.2" width="16.4" height="16.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(45)"/>
+              <circle r="2.6" fill="var(--accent-gold)"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">سَكِينَة</span>
+          <span class="brand-credit">إعداد وتطوير: عبدالرحمن حمدي</span>
+        </span>
+      </a>
+
+      <div class="header-controls" role="toolbar" aria-label="أدوات القراءة والعرض">
+        <div class="font-control" role="group" aria-label="حجم الخط">
+          <button type="button" class="icon-btn text-btn" id="font-decrease-btn" title="تصغير الخط" aria-label="تصغير الخط">أ-</button>
+          <span class="font-divider" aria-hidden="true"></span>
+          <button type="button" class="icon-btn text-btn" id="font-increase-btn" title="تكبير الخط" aria-label="تكبير الخط">أ+</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="sound-toggle-btn" title="صوت النقر الخفيف والاهتزاز" aria-label="تشغيل أو كتم صوت العداد" aria-pressed="true">
+          <svg class="icon-svg icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg class="icon-svg icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+            <line x1="22" y1="9" x2="16" y2="15"/>
+            <line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="autoscroll-toggle-btn" title="الانتقال التلقائي للذكر التالي" aria-label="الانتقال التلقائي للذكر التالي" aria-pressed="true">
+          <svg class="icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/>
+            <path d="m19 12-7 7-7-7"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" title="التبديل بين الوضع النهاري والليلي المريح" aria-label="تبديل المظهر الليلي والنهاري">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-main">
+    <!-- Calm Sanctuary Hero -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-glyph">۞</span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <p class="hero-epigraph">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
+      <h1 id="hero-title" class="hero-title">حصن المسلم والأذكار الصحيحة</h1>
+      <p class="hero-subtitle" id="hero-greeting">صباحٌ عامرٌ بذكر الله وطمأنينته</p>
+
+      <div class="date-row" id="date-display" aria-label="التاريخ اليوم">
+        <span id="hijri-date" class="date-item"></span>
+        <span class="date-sep" aria-hidden="true">•</span>
+        <span id="gregorian-date" class="date-item"></span>
+      </div>
+
+      <div class="time-suggestion" id="time-suggestion">
+        <span id="time-suggestion-text">الموصى به الآن حسب التوقيت المحلي: أذكار الصباح</span>
+        <button type="button" class="text-action-btn" id="jump-recommended-btn">الانتقال الآن</button>
+      </div>
+    </section>
+
+    <!-- Sticky Category Tabs -->
+    <nav class="category-nav" aria-label="أقسام الأذكار">
+      <div class="category-track" role="tablist">
+        <button type="button" role="tab" class="tab-btn active" id="tab-morning" data-tab="morning" aria-selected="true" aria-controls="adhkar-view">أذكار الصباح</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-evening" data-tab="evening" aria-selected="false" aria-controls="adhkar-view">أذكار المساء</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-prayer" data-tab="prayer" aria-selected="false" aria-controls="adhkar-view">أذكار بعد الصلاة</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-sleep" data-tab="sleep" aria-selected="false" aria-controls="adhkar-view">أذكار النوم</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-duas" data-tab="duas" aria-selected="false" aria-controls="adhkar-view">أدعية صحيحة</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-sebha" data-tab="sebha" aria-selected="false" aria-controls="sebha-view">السبحة الإلكترونية</button>
+      </div>
+    </nav>
+
+    <!-- Adhkar Reading View -->
+    <section id="adhkar-view" class="content-container" role="tabpanel" aria-live="polite">
+      <div class="section-overview" id="section-overview">
+        <div class="section-meta-top">
+          <div>
+            <h2 class="section-heading" id="section-heading">أذكار الصباح</h2>
+            <p class="section-desc" id="section-desc">من طلوع الفجر حتى ارتفاع الشمس، وتمتد إلى الزوال لمن فاتته</p>
+          </div>
+          <div class="section-counter-summary" aria-label="نسبة الإنجاز">
+            <span class="progress-numbers" id="section-progress-text">٠ / ٢٢</span>
+            <span class="progress-label">أذكار مكتملة</span>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="section-progress-bar-wrap">
+          <div class="progress-fill" id="section-progress-fill"></div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="adhkar-search-input" placeholder="ابحث داخل القسم..." aria-label="ابحث في الأذكار" autocomplete="off">
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" class="filter-btn" id="hide-completed-btn" aria-pressed="false">إخفاء المكتمل</button>
+            <button type="button" class="filter-btn subtle-danger" id="reset-section-btn" title="إعادة ضبط عدادات هذا القسم">إعادة القسم</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards List -->
+      <div class="adhkar-list" id="adhkar-list"></div>
+
+      <!-- Empty Search State -->
+      <div class="empty-state hidden" id="empty-search-state">
+        <p class="empty-title">لم يتم العثور على ذكر مطابق لبحثك</p>
+        <p class="empty-desc">جرّب كتابة كلمة أخرى أو امسح مربع البحث لإظهار جميع الأذكار.</p>
+        <button type="button" class="filter-btn" id="clear-search-btn">إظهار جميع الأذكار</button>
+      </div>
+
+      <!-- Completion Blessing Card -->
+      <div class="completion-card hidden" id="completion-card">
+        <span class="completion-emblem" aria-hidden="true">۞</span>
+        <h3 class="completion-title">تقبّل الله ذكركم وأدام طمأنينتكم</h3>
+        <p class="completion-desc">أتممتم بحمد الله جميع أذكار هذا القسم لليوم. أسأل الله أن يجعلها في ميزان حسناتكم وحسنات من شارككم الأجر.</p>
+        <div class="completion-actions">
+          <button type="button" class="primary-btn" id="completion-share-btn">مشاركة الموقع لعموم الفائدة</button>
+          <button type="button" class="filter-btn" id="completion-reset-btn">قراءة القسم مرة أخرى</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Sebha View -->
+    <section id="sebha-view" class="content-container hidden" role="tabpanel" aria-labelledby="tab-sebha">
+      <div class="sebha-sanctuary">
+        <div class="sebha-header">
+          <h2 class="section-heading">السبحة الإلكترونية</h2>
+          <p class="section-desc">اضغط على الدائرة أو استخدم مفتاح المسافة للتسبيح، وتُحفظ حصيلتك اليومية تلقائياً.</p>
+        </div>
+
+        <div class="sebha-presets" id="sebha-presets" role="group" aria-label="أذكار التسبيح المأثورة"></div>
+
+        <div class="sebha-custom-row">
+          <label for="sebha-custom-input" class="visually-hidden">أو اكتب ذكراً خاصاً</label>
+          <input type="text" id="sebha-custom-input" class="custom-dhikr-input" placeholder="أو اكتب ذكراً خاصاً بك..." maxlength="160">
+        </div>
+
+        <div class="sebha-active-dhikr">
+          <p class="sebha-phrase" id="sebha-phrase">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+          <p class="sebha-virtue" id="sebha-virtue">حُطّت خطاياه وإن كانت مثل زبد البحر.</p>
+        </div>
+
+        <div class="sebha-targets" role="group" aria-label="العدد المستهدف للدورة">
+          <span class="target-label">الدورة:</span>
+          <button type="button" class="target-btn" data-target="33" id="target-33">٣٣</button>
+          <button type="button" class="target-btn active" data-target="100" id="target-100">١٠٠</button>
+          <button type="button" class="target-btn" data-target="1000" id="target-1000">١٠٠٠</button>
+          <button type="button" class="target-btn" data-target="0" id="target-open">مفتوح</button>
+        </div>
+
+        <div class="sebha-tap-stage">
+          <button type="button" class="sebha-tap-btn" id="sebha-tap-btn" aria-label="اضغط للتسبيح">
+            <svg class="sebha-ring" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="sebha-ring-bg" cx="110" cy="110" r="100"></circle>
+              <circle class="sebha-ring-fg" id="sebha-ring-fg" cx="110" cy="110" r="100"></circle>
+            </svg>
+            <span class="sebha-tap-inner">
+              <span class="sebha-count-num" id="sebha-count-num">٠</span>
+              <span class="sebha-count-target" id="sebha-count-target">من ١٠٠</span>
+              <span class="sebha-tap-hint">اضغط للتسبيح</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="sebha-stats-row">
+          <div class="sebha-stat">
+            <span class="sebha-stat-value" id="sebha-cycles-value">٠</span>
+            <span class="sebha-stat-label">دورات مكتملة</span>
+          </div>
+          <div class="sebha-stat-divider" aria-hidden="true"></div>
+          <div class="sebha-stat">
+            <span class="sebha-stat-value" id="sebha-total-value">٠</span>
+            <span class="sebha-stat-label">إجمالي تسبيح اليوم</span>
+          </div>
+        </div>
+
+        <div class="sebha-actions">
+          <button type="button" class="filter-btn" id="sebha-reset-cycle-btn">تصفير العداد الحالي</button>
+          <button type="button" class="filter-btn subtle-danger" id="sebha-reset-all-btn">تصفير الإجمالي</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dignified Personal Authorship Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-card">
+      <div class="footer-ornament" aria-hidden="true">۞</div>
+      <p class="footer-author-label">تصميم وإعداد وتطوير</p>
+      <p class="footer-author-name">عبدالرحمن حمدي</p>
+      <p class="footer-note">جميع الأذكار والأدعية منقولة من القرآن الكريم وصحيح السنة النبوية وموثقة بمصادرها الصحيحة.</p>
+      <div class="footer-actions">
+        <button type="button" class="primary-btn" id="share-site-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span>مشاركة الموقع</span>
+        </button>
+      </div>
+      <p class="footer-dedication">نسأل الله القبول، ولا تنسوني من صالح دعائكم • <span id="footer-year"></span></p>
+    </div>
+  </footer>
+
+  <!-- Non-intrusive Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./adhkar-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
