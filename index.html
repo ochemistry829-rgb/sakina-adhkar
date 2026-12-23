@@ -21,8 +21,14 @@
   <meta name="twitter:title" content="سكينة | الأذكار الصحيحة — عبدالرحمن حمدي">
   <meta name="twitter:description" content="أذكار الصباح والمساء الصحيحة والسبحة الإلكترونية — إعداد وتطوير عبدالرحمن حمدي.">
 
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="أذكار سكينة">
+
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="apple-touch-icon" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="manifest" href="./manifest.json">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,6 +123,23 @@
       <div class="time-suggestion" id="time-suggestion">
         <span id="time-suggestion-text">الموصى به الآن حسب التوقيت المحلي: أذكار الصباح</span>
         <button type="button" class="text-action-btn" id="jump-recommended-btn">الانتقال الآن</button>
+      </div>
+
+      <div class="install-cta-wrap install-only" id="install-cta-wrap">
+        <button type="button" class="install-app-btn" id="hero-install-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M5 20h14"/>
+          </svg>
+          <span>تثبيت التطبيق على هاتفك</span>
+          <span class="install-badge">يعمل بدون إنترنت</span>
+        </button>
+      </div>
+
+      <div class="offline-pill hidden" id="offline-status-pill" role="status" aria-live="polite">
+        <span aria-hidden="true">●</span>
+        <span>وضع عدم الاتصال — جميع الأذكار متاحة بدون إنترنت</span>
       </div>
     </section>
 
@@ -268,10 +291,27 @@
           </svg>
           <span>مشاركة الموقع</span>
         </button>
+        <button type="button" class="filter-btn install-only" id="footer-install-btn">تثبيت التطبيق على الهاتف</button>
       </div>
       <p class="footer-dedication">نسأل الله القبول، ولا تنسوني من صالح دعائكم • <span id="footer-year"></span></p>
     </div>
   </footer>
+
+  <!-- Install Guide Modal -->
+  <div class="modal-backdrop hidden" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="install-modal-title">تثبيت تطبيق أذكار سكينة</h2>
+        <button type="button" class="modal-close-btn" id="install-modal-close" aria-label="إغلاق">✕</button>
+      </div>
+      <p class="modal-desc" id="install-modal-desc"></p>
+      <ol class="install-steps-list" id="install-steps-list"></ol>
+      <div class="modal-actions">
+        <button type="button" class="filter-btn" id="install-copy-link-btn">نسخ رابط الموقع</button>
+        <button type="button" class="primary-btn" id="install-modal-done-btn">حسناً، فهمت</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Non-intrusive Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -833,9 +833,160 @@
     }
   });
 
+  // PWA Install & Offline Mode
+  const installOnlyEls = Array.from(document.querySelectorAll('.install-only'));
+  const heroInstallBtn = document.getElementById('hero-install-btn');
+  const footerInstallBtn = document.getElementById('footer-install-btn');
+  const offlineStatusPill = document.getElementById('offline-status-pill');
+  const installModal = document.getElementById('install-modal');
+  const installModalClose = document.getElementById('install-modal-close');
+  const installModalDoneBtn = document.getElementById('install-modal-done-btn');
+  const installModalDesc = document.getElementById('install-modal-desc');
+  const installStepsList = document.getElementById('install-steps-list');
+  const installCopyLinkBtn = document.getElementById('install-copy-link-btn');
+
+  let deferredInstallPrompt = null;
+
+  function isStandaloneMode() {
+    return (
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function setInstallButtonsVisibility(hidden) {
+    installOnlyEls.forEach((el) => {
+      el.classList.toggle('hidden', Boolean(hidden));
+    });
+  }
+
+  function updateOfflineStatus() {
+    if (!offlineStatusPill) return;
+    offlineStatusPill.classList.toggle('hidden', navigator.onLine !== false);
+  }
+
+  function closeInstallModal() {
+    if (!installModal) return;
+    installModal.classList.add('hidden');
+  }
+
+  function openInstallGuide() {
+    if (!installModal || !installStepsList || !installModalDesc) return;
+    const ua = navigator.userAgent || '';
+    const isInApp = /FBAN|FBAV|Instagram|WhatsApp|Telegram|Line|\bwv\b/i.test(ua);
+    const isIOS = /iPad|iPhone|iPod/i.test(ua) && !window.MSStream;
+
+    let descText = '';
+    let steps = [];
+
+    if (isInApp) {
+      descText = 'أنت تتصفح الموقع حالياً من داخل تطبيق محادثة أو تواصل. لظهور زر التثبيت المباشر على شاشة هاتفك:';
+      steps = [
+        'اضغط على قائمة الخيارات (⋮) بالأعلى واختر «الفتح في متصفح Chrome» أو Safari، أو انسخ الرابط من الزر بالأسفل وافتحه في المتصفح.',
+        'بعد فتح الموقع في المتصفح، اضغط مجدداً على «تثبيت التطبيق على هاتفك» ليُثبّت مباشرة ويعمل بدون إنترنت.',
+      ];
+    } else if (isIOS) {
+      descText = 'لتثبيت تطبيق «أذكار سكينة» على شاشة الآيفون أو الآيباد في ثوانٍ:';
+      steps = [
+        'تأكد من فتح الموقع عبر متصفح Safari.',
+        'اضغط على أيقونة المشاركة (Share) في شريط المتصفح بالأسفل.',
+        'اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) ثم اضغط «إضافة».',
+      ];
+    } else {
+      descText = 'لتثبيت تطبيق «أذكار سكينة» على هاتفك أو جهازك ليفتح كتطبيق مستقل ويعمل بدون إنترنت:';
+      steps = [
+        'اضغط على قائمة المتصفح (⋮) أعلى شاشة Google Chrome.',
+        'اختر «تثبيت التطبيق» (Install app) أو «الإضافة إلى الشاشة الرئيسية» ثم أكّد التثبيت.',
+      ];
+    }
+
+    installModalDesc.textContent = descText;
+    installStepsList.innerHTML = '';
+    steps.forEach((stepText) => {
+      const li = document.createElement('li');
+      li.textContent = stepText;
+      installStepsList.appendChild(li);
+    });
+    installModal.classList.remove('hidden');
+  }
+
+  async function handleInstallClick() {
+    if (deferredInstallPrompt) {
+      try {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === 'accepted') {
+          setInstallButtonsVisibility(true);
+          showToast('جارٍ تثبيت تطبيق أذكار سكينة على جهازك');
+        }
+      } catch {
+        deferredInstallPrompt = null;
+        openInstallGuide();
+      }
+      return;
+    }
+    openInstallGuide();
+  }
+
+  if (isStandaloneMode()) {
+    setInstallButtonsVisibility(true);
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (!isStandaloneMode()) {
+      setInstallButtonsVisibility(false);
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    setInstallButtonsVisibility(true);
+    closeInstallModal();
+    showToast('تم تثبيت تطبيق أذكار سكينة بنجاح');
+  });
+
+  if (heroInstallBtn) heroInstallBtn.addEventListener('click', handleInstallClick);
+  if (footerInstallBtn) footerInstallBtn.addEventListener('click', handleInstallClick);
+  if (installModalClose) installModalClose.addEventListener('click', closeInstallModal);
+  if (installModalDoneBtn) installModalDoneBtn.addEventListener('click', closeInstallModal);
+  if (installCopyLinkBtn) {
+    installCopyLinkBtn.addEventListener('click', () => {
+      copyText(window.location.href, 'تم نسخ رابط الموقع بنجاح');
+    });
+  }
+  if (installModal) {
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) closeInstallModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && installModal && !installModal.classList.contains('hidden')) {
+      closeInstallModal();
+    }
+  });
+
+  window.addEventListener('online', () => {
+    updateOfflineStatus();
+    showToast('عاد الاتصال بالإنترنت');
+  });
+  window.addEventListener('offline', () => {
+    updateOfflineStatus();
+    showToast('أنت الآن في وضع عدم الاتصال — الأذكار متاحة بالكامل');
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    });
+  }
+
   // Boot
   applyPrefs();
   initDates();
+  updateOfflineStatus();
   if (state.sebha.customText) {
     sebhaCustomInputEl.value = state.sebha.customText;
   }

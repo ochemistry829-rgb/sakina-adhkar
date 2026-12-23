@@ -1317,6 +1317,193 @@ html[data-theme="night"] .preset-chip.active {
   }
 }
 
+.install-cta-wrap {
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: center;
+}
+
+.install-app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border: 1px solid var(--accent-soft-border);
+  border-radius: 999px;
+  background-color: var(--bg-card);
+  color: var(--accent-primary);
+  font-family: var(--font-ui);
+  font-size: 0.93rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+.install-app-btn:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.install-app-btn:active {
+  transform: scale(0.975);
+}
+
+.install-app-btn:focus-visible,
+.modal-close-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.install-badge {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--accent-gold);
+  background-color: var(--accent-gold-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.offline-pill {
+  margin: 14px auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Install Guide Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(15, 23, 20, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px 24px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  text-align: right;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background-color: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background-color: var(--bg-secondary);
+  color: var(--ink-primary);
+}
+
+.modal-desc {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.install-steps-list {
+  margin: 0 0 18px;
+  padding: 14px 22px 14px 16px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  color: var(--ink-primary);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.install-steps-list li + li {
+  margin-top: 6px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media all and (display-mode: standalone) {
+  .install-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .install-app-btn {
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 340px;
+    padding: 11px 16px;
+  }
+
+  .modal-card {
+    padding: 20px 18px 18px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1326,3 +1513,4 @@ html[data-theme="night"] .preset-chip.active {
     scroll-behavior: auto !important;
   }
 }
+

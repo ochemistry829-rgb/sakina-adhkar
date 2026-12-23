@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "سكينة — الأذكار الصحيحة | عبدالرحمن حمدي",
   "short_name": "أذكار سكينة",
-  "description": "موقع سكينة للأذكار الصحيحة — أذكار الصباح والمساء وأذكار الصلاة والنوم والسبحة الإلكترونية بتصميم هادئ ومريح للعين. إعداد وتطوير عبدالرحمن حمدي.",
+  "description": "موقع وتطبيق سكينة للأذكار الصحيحة — أذكار الصباح والمساء وأذكار الصلاة والنوم والسبحة الإلكترونية بتصميم هادئ ومريح للعين ويعمل بدون إنترنت. إعداد وتطوير عبدالرحمن حمدي.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -10,12 +11,31 @@
   "orientation": "portrait-primary",
   "background_color": "#FBF9F4",
   "theme_color": "#286752",
+  "categories": ["lifestyle", "books", "education"],
   "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
